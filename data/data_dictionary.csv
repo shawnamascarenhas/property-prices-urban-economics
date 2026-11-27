@@ -1,0 +1,38 @@
+variable_name,dataset,definition,data_type,unit,source,transformation,missing_value_treatment,phase
+transaction_id,HMLR-PPD,HM Land Registry transaction unique identifier,string,not applicable,HM Land Registry,retain source value,reject blank identifiers,2
+sale_price,HMLR-PPD,Price paid for the registered transaction,integer,GBP,HM Land Registry,retain nominal source value,reject missing or nonpositive values,2
+transaction_date,HMLR-PPD,Date of transfer,date,date,HM Land Registry,parse ISO date,reject invalid dates,2
+postcode,HMLR-PPD/ONSPD,Property postcode used for geographic matching,string,not applicable,HM Land Registry and ONS,uppercase and remove spacing for join,retain unmatched flag for audit,2
+property_type,HMLR-PPD,Land Registry property-type code,category,not applicable,HM Land Registry,decode D S T F and O,retain unknown flag for audit,2
+new_build,HMLR-PPD,Old/new property indicator,boolean,not applicable,HM Land Registry,decode Y and N,retain missing flag,2
+tenure,HMLR-PPD,Freehold or leasehold duration indicator,category,not applicable,HM Land Registry,decode F and L,retain missing flag,2
+easting,ONSPD,Postcode centroid British National Grid easting,float,metres,ONS Geography,use east1m field,reject for spatial sample if missing,2
+northing,ONSPD,Postcode centroid British National Grid northing,float,metres,ONS Geography,use north1m field,reject for spatial sample if missing,2
+latitude,ONSPD,Postcode centroid latitude,float,decimal degrees,ONS Geography,use lat field,reject for spatial sample if missing,2
+longitude,ONSPD,Postcode centroid longitude,float,decimal degrees,ONS Geography,use long field,reject for spatial sample if missing,2
+lsoa21_code,ONSPD,2021 Lower-layer Super Output Area code,string,not applicable,ONS Geography,use lsoa21cd field,retain unmatched flag for audit,2
+local_authority_code,ONSPD,Local-authority district code,string,not applicable,ONS Geography,use lad26cd field,retain unmatched flag for audit,2
+station_access_id,NAPTAN,Stable NaPTAN access-node ATCO code,string,not applicable,Department for Transport,retain ATCOCode,reject blank identifiers,2
+station_name,NAPTAN,Published common name of access point,string,not applicable,Department for Transport,trim CommonName,reject blank names,2
+station_stop_type,NAPTAN,NaPTAN access-node type,category,not applicable,Department for Transport,retain StopType,exclude non-rail types in Phase 5,2
+station_status,NAPTAN,Current access-node status,category,not applicable,Department for Transport,normalise Status to lowercase,exclude inactive points from primary feature set,2
+cpi_index,ONS-CPI-D7BT,All-items Consumer Price Index 2015 equals 100,float,index points,Office for National Statistics,join D7BT by transaction month,reject missing study-period months,2
+nearest_station_id,Derived transport feature,Stable project identifier for nearest station complex,string,not applicable,NaPTAN and project transformation,nearest Euclidean neighbour in EPSG:27700,no missing values permitted,5
+nearest_station_name,Derived transport feature,Published name representing nearest station complex,string,not applicable,NaPTAN and project transformation,shortest published access-point name within complex,no missing values permitted,5
+nearest_station_modes,Derived transport feature,Mode membership of nearest station complex,category,not applicable,NaPTAN and project transformation,rail metro_or_dlr or combined,no missing values permitted,5
+distance_to_nearest_station_m,Derived transport feature,Straight-line distance to representative nearest station point,float,metres,NaPTAN and ONSPD,Euclidean distance in EPSG:27700,no missing values permitted,5
+log_distance_to_nearest_station,Derived transport feature,Natural log of one plus nearest-station distance,float,log metres,Project transformation,log1p of distance,no missing values permitted,5
+within_800m_station,Derived transport feature,Transaction lies within 800 metres of a station complex,boolean,not applicable,Project transformation,distance less than or equal to 800 metres,no missing values permitted,5
+stations_within_500m,Derived transport feature,Station complexes within 500 metres of transaction,integer,count,Project transformation,cKDTree radius count,no missing values permitted,5
+stations_within_1000m,Derived transport feature,Station complexes within 1000 metres of transaction,integer,count,Project transformation,cKDTree radius count,no missing values permitted,5
+station_distance_band,Derived transport feature,Preregistered nearest-station distance interval,category,metres,Project transformation,cut at 250 500 800 1200 and 2000 metres,no missing values permitted,5
+log_sale_price,Base model dataset,Natural logarithm of nominal sale price,float,log GBP,Project transformation,natural log of sale_price,no missing values permitted,6
+real_sale_price_2024_gbp,Base model dataset,Sale price expressed in 2024 annual-average CPI terms,float,2024 GBP,ONS CPI D7BT and project transformation,sale price times 133.9 divided by monthly CPI,no missing values permitted,6
+log_real_sale_price,Base model dataset,Natural logarithm of real 2024 sale price,float,log 2024 GBP,Project transformation,natural log of real_sale_price_2024_gbp,no missing values permitted,6
+transaction_quarter,Base model dataset,Calendar quarter of transaction,string,quarter,Project transformation,derived from transaction date,no missing values permitted,6
+transaction_year_month_index,Base model dataset,Sequential month number beginning January 2021,integer,months,Project transformation,2021 January equals zero,no missing values permitted,6
+has_core_property_controls,Base model dataset,Property type new-build and tenure are complete,boolean,not applicable,Project transformation,complete-case flag,no missing values permitted,6
+has_location_controls,Base model dataset,Local-authority and LSOA codes are complete,boolean,not applicable,Project transformation,complete-case flag,no missing values permitted,6
+has_transport_features,Base model dataset,Primary transport features are complete,boolean,not applicable,Project transformation,complete-case flag,no missing values permitted,6
+has_epc_controls,Base model dataset,EPC-derived controls are available,boolean,not applicable,Project transformation,false until authenticated EPC data are joined,no missing values permitted,6
+base_model_sample,Base model dataset,Record is eligible for base regression specifications,boolean,not applicable,Project transformation,core property location transport and outcome fields complete,no missing values permitted,6

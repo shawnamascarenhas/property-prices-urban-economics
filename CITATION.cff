@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or its analytical outputs, please cite it as below."
+title: "Property Prices & Urban Economics Research Platform"
+type: software
+authors:
+  - family-names: Mascarenhas
+    given-names: Shawna
+version: 0.1.0
+date-released: 2026-11-07
+license: MIT
+abstract: >-
+  A reproducible Python research platform examining the association between
+  rail-based public transport accessibility and Greater London residential
+  property prices from 2021 through 2025.
+keywords:
+  - urban economics
+  - real estate
+  - hedonic regression
+  - public transport
+  - spatial data
+repository-code: "https://github.com/shawnamascarenhas/property-prices-urban-economics"

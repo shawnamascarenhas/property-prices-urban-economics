@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-07T07:35:47+00:00",
+  "input": "data/processed/london_model_base.parquet",
+  "observations": 448455,
+  "lsoa_clusters": 4993,
+  "epc_control_eligible_rows": 0,
+  "maximum_vif": 8.749877925028821,
+  "heteroskedasticity_lm": {
+    "statistic": 1589.6474703326974,
+    "p_value": 0.0
+  },
+  "functional_form_reset": {
+    "statistic": 223.34471955886238,
+    "p_value": 1.1243390394354324e-97
+  },
+  "spatial_autocorrelation": {
+    "moran_i": 0.07664756985606644,
+    "permutation_p_value_two_sided": 0.002,
+    "neighbours": 8,
+    "permutations": 499
+  },
+  "spatial_autocorrelation_sample_rows": 50000,
+  "influence": {
+    "maximum_approximate_cooks_distance": 0.0012296613859105728,
+    "observations_above_4_over_n": 23872,
+    "scope": "core within-transformed regressors; fixed-effect leverage excluded"
+  },
+  "outputs": {
+    "tables": "outputs/tables/diagnostics",
+    "figures": "outputs/figures/diagnostics"
+  },
+  "interpretation_rule": "Diagnostics qualify model reliability but do not establish causality."
+}

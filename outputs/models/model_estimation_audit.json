@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-07T07:25:18+00:00",
+  "outcome": "log_sale_price",
+  "primary_exposure": "within_800m_station",
+  "standard_errors": "clustered by 2021 LSOA",
+  "confidence_level": 0.95,
+  "models": [
+    {
+      "model_id": "m1_unadjusted",
+      "observations": 448455,
+      "lsoa_clusters": 4993,
+      "estimated_regressors": 2,
+      "absorbed_fixed_effect_dof": 0,
+      "r_squared_type": "levels",
+      "r_squared": 0.00900460682021742,
+      "adjusted_r_squared": 0.009002397011400931,
+      "residual_standard_error": 0.5019711783829217,
+      "condition_number": 3.3220113121275068
+    },
+    {
+      "model_id": "m2_property_controls",
+      "observations": 448455,
+      "lsoa_clusters": 4993,
+      "estimated_regressors": 7,
+      "absorbed_fixed_effect_dof": 0,
+      "r_squared_type": "levels",
+      "r_squared": 0.20063293627084078,
+      "adjusted_r_squared": 0.2006222411570654,
+      "residual_standard_error": 0.4508359195129764,
+      "condition_number": 21.139212528146818
+    },
+    {
+      "model_id": "m3_time_controls",
+      "observations": 448455,
+      "lsoa_clusters": 4993,
+      "estimated_regressors": 66,
+      "absorbed_fixed_effect_dof": 0,
+      "r_squared_type": "levels",
+      "r_squared": 0.20521582950504214,
+      "adjusted_r_squared": 0.20510061487871956,
+      "residual_standard_error": 0.44957128120455275,
+      "condition_number": 82.73267826697808
+    },
+    {
+      "model_id": "m4_preferred",
+      "observations": 448455,
+      "lsoa_clusters": 4993,
+      "estimated_regressors": 6,
+      "absorbed_fixed_effect_dof": 5051,
+      "r_squared_type": "within after LSOA and month absorption",
+      "r_squared": 0.44878994823497853,
+      "adjusted_r_squared": 0.44250458379552693,
+      "residual_standard_error": 0.29386435093255586,
+      "condition_number": 7.533106864235587
+    }
+  ],
+  "diagnostics": {
+    "sample_rows": 448455,
+    "lsoa_clusters": 4993,
+    "transaction_months": 60,
+    "fixed_effect_absorption": {
+      "method": "alternating within-group projections",
+      "iterations": 9,
+      "final_maximum_change": 8.264833262217053e-12,
+      "tolerance": 1e-10
+    },
+    "reference_categories": {
+      "property_type": "flat_maisonette",
+      "tenure": "leasehold",
+      "new_build": "existing property (False)",
+      "station_access": "more than 800 metres",
+      "month_for_explicit_dummy_model": "2021-01"
+    }
+  },
+  "preferred_estimate": {
+    "coefficient": 0.005272982467113773,
+    "clustered_standard_error": 0.004461000880904439,
+    "percentage_effect": 0.5286909106711812,
+    "percentage_effect_ci_low": -0.34665167417468057,
+    "percentage_effect_ci_high": 1.411722395626458,
+    "p_value": 0.23725493698227154
+  },
+  "interpretation_rule": "All coefficients are conditional associations. The baseline design does not establish that transport accessibility caused the price difference.",
+  "outputs": {
+    "coefficients": "outputs/tables/models/regression_coefficients.csv",
+    "model_summary": "outputs/tables/models/model_summary.csv",
+    "main_effects": "outputs/tables/models/within_800m_effects.csv",
+    "effect_plot": "outputs/figures/models/within_800m_model_sequence.png"
+  },
+  "input": "data/processed/london_model_base.parquet"
+}

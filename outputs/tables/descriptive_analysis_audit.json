@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-07T07:21:30+00:00",
+  "input": "data/processed/london_model_base.parquet",
+  "input_rows": 448455,
+  "tables": {
+    "sample_overview": "outputs/tables/descriptive/sample_overview.csv",
+    "yearly_market_summary": "outputs/tables/descriptive/yearly_market_summary.csv",
+    "property_type_summary": "outputs/tables/descriptive/property_type_summary.csv",
+    "station_distance_summary": "outputs/tables/descriptive/station_distance_summary.csv",
+    "local_authority_summary": "outputs/tables/descriptive/local_authority_summary.csv",
+    "monthly_market_summary": "outputs/tables/descriptive/monthly_market_summary.csv"
+  },
+  "figures": {
+    "monthly_prices": "outputs/figures/descriptive/monthly_median_prices.png",
+    "price_distribution": "outputs/figures/descriptive/nominal_price_distribution.png",
+    "property_prices": "outputs/figures/descriptive/median_price_by_property_type.png",
+    "distance_summary": "outputs/figures/descriptive/station_distance_descriptives.png",
+    "spatial_prices": "outputs/figures/descriptive/spatial_price_pattern.png"
+  },
+  "headline_descriptives": {
+    "median_nominal_price_gbp": 515000.0,
+    "median_real_2024_price_gbp": 549671.59,
+    "median_station_distance_m": 592.88,
+    "share_within_800m": 0.6841622905308224
+  },
+  "interpretation_rule": "All outputs are descriptive and unadjusted; distance-band price differences must not be interpreted as transport effects."
+}

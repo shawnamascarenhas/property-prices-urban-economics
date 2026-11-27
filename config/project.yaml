@@ -1,0 +1,181 @@
+project:
+  name: "Property Prices & Urban Economics Research Platform"
+  slug: "property_prices_urban_economics"
+  version: "0.1.0"
+  specification_status: "frozen"
+  specification_date: "2026-11-02"
+
+research:
+  title: "Public Transport Accessibility and Residential Property Prices in London"
+  primary_question: >-
+    How is proximity to rail-based public transport associated with residential
+    sale prices in Greater London, after controlling for observable property
+    characteristics, neighbourhood, and transaction date?
+  estimand: >-
+    The conditional percentage difference in residential sale price associated
+    with a property being within 800 metres of an operational rail-based public
+    transport station.
+  primary_hypothesis:
+    alternative: >-
+      Residential properties within 800 metres of an operational rail-based
+      public transport station have higher sale prices, conditional on included
+      property, neighbourhood, and time controls.
+    null: >-
+      Conditional residential sale prices do not differ between properties
+      within and beyond 800 metres of an operational rail-based public transport
+      station.
+  interpretation_rule: >-
+    Estimates will be described as conditional associations. They will not be
+    interpreted as causal effects because station location, neighbourhood
+    characteristics, and property sorting may be endogenous.
+
+scope:
+  country: "United Kingdom"
+  geography: "Greater London"
+  geography_definition: "Greater London administrative boundary"
+  market: "residential_sales"
+  observation_unit: "registered residential property transaction"
+  start_date: "2021-01-01"
+  end_date: "2025-12-31"
+  currency: "GBP"
+  price_basis:
+    primary: "nominal"
+    robustness: "real"
+
+sample:
+  include:
+    - "HM Land Registry standard residential transactions"
+    - "Transactions located within the Greater London boundary"
+    - "Recognised residential property types"
+    - "Transactions with a valid price, date, and usable postcode"
+  exclude:
+    - "Non-market or additional-category transactions from the primary sample"
+    - "Records outside the study period"
+    - "Records outside Greater London"
+    - "Duplicate transaction records"
+    - "Records failing documented price or data-quality checks"
+  comparison_samples:
+    - "Full valid transaction sample without EPC-derived controls"
+    - "Transactions matched to an EPC record"
+    - "High-confidence EPC matches only"
+
+outcome:
+  raw_variable: "sale_price"
+  primary_variable: "log_sale_price"
+  transformation: "natural_log"
+  alternative_variables:
+    - "sale_price_per_sqm"
+    - "log_real_sale_price"
+
+accessibility:
+  transport_scope:
+    - "London Underground"
+    - "London Overground"
+    - "Docklands Light Railway"
+    - "Elizabeth line"
+    - "National Rail stations within Greater London"
+  station_eligibility: >-
+    A station must be operational on the transaction date where reliable opening
+    and closure dates are available; otherwise the limitation must be disclosed.
+  primary_variable: "within_800m_station"
+  primary_threshold_metres: 800
+  secondary_variables:
+    - "distance_to_nearest_station_m"
+    - "log_distance_to_nearest_station"
+    - "within_400m_station"
+    - "within_1000m_station"
+    - "stations_within_1000m"
+    - "distance_to_central_london_m"
+  distance_bands_metres:
+    - [0, 250]
+    - [250, 500]
+    - [500, 800]
+    - [800, 1200]
+    - [1200, 2000]
+    - [2000, null]
+  distance_crs: "EPSG:27700"
+
+controls:
+  property:
+    - "log_floor_area"
+    - "property_type"
+    - "new_build"
+    - "tenure"
+    - "construction_age_band"
+  location_fixed_effect: "lsoa"
+  time_fixed_effect: "transaction_month"
+  optional_neighbourhood:
+    - "deprivation"
+    - "population_density"
+    - "local_labour_market_conditions"
+
+models:
+  sequence:
+    - id: "m1_unadjusted"
+      description: "Primary accessibility variable only"
+    - id: "m2_property_controls"
+      description: "Accessibility plus observable property characteristics"
+    - id: "m3_time_controls"
+      description: "Property controls plus transaction-month fixed effects"
+    - id: "m4_preferred"
+      description: >-
+        Property controls, transaction-month fixed effects, and LSOA fixed
+        effects
+  estimator: "ordinary_least_squares"
+  primary_standard_errors: "clustered_by_lsoa"
+  secondary_standard_errors: "heteroskedasticity_robust_hc1"
+  effect_conversion: "100 * (exp(beta) - 1)"
+  confidence_level: 0.95
+
+robustness:
+  specifications:
+    - "Continuous station distance"
+    - "Log station distance"
+    - "Alternative 400 metre and 1000 metre thresholds"
+    - "Distance-band indicators"
+    - "Price per square metre outcome"
+    - "Houses-only sample"
+    - "Flats-only sample"
+    - "Exclude new-build transactions"
+    - "Exclude central London"
+    - "Exclude extreme price observations"
+    - "Borough rather than LSOA fixed effects"
+    - "Quarter rather than month fixed effects"
+    - "Full unmatched transaction sample"
+    - "High-confidence EPC matches only"
+
+diagnostics:
+  required:
+    - "Missing-data assessment"
+    - "EPC match-rate and selection assessment"
+    - "Heteroskedasticity assessment"
+    - "Multicollinearity assessment"
+    - "Influential-observation assessment"
+    - "Functional-form assessment"
+    - "Spatial autocorrelation assessment"
+    - "Residual mapping"
+
+decision_rules:
+  statistical_significance_is_not_economic_significance: true
+  report_confidence_intervals: true
+  report_sample_size_for_every_model: true
+  report_model_and_sample_changes: true
+  prohibit_causal_language_for_baseline_models: true
+  disclose_data_and_matching_limitations: true
+  preserve_raw_data_unchanged: true
+
+primary_data_sources:
+  transactions: "HM Land Registry Price Paid Data"
+  property_characteristics: "Domestic Energy Performance Certificate data"
+  geography: "Official UK postcode lookups and statistical boundaries"
+  transport: "Official rail and Transport for London station data"
+
+deliverables:
+  - "Reproducible data pipeline"
+  - "Documented data dictionary"
+  - "Analysis-ready spatial transaction dataset"
+  - "Exploratory charts and maps"
+  - "Sequential hedonic regression models"
+  - "Diagnostics and robustness analysis"
+  - "Research report"
+  - "Portfolio README and reproducibility instructions"

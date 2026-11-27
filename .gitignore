@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Notebook and editor artifacts
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Source and generated data
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Validated analytical outputs are intentionally retained for the portfolio app.
+# Re-running the pipeline may update these tracked artifacts.
+
+# Rendered report artifacts
+report/*.html
+report/*.pdf
+report/_freeze/
+report/_site/
+
+# Temporary render and release-check artifacts
+tmp/
+

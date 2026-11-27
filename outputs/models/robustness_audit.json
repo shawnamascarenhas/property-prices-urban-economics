@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-07T07:31:02+00:00",
+  "input": "data/processed/london_model_base.parquet",
+  "specifications_estimated": 14,
+  "standard_errors": "clustered by 2021 LSOA",
+  "binary_effect_range": {
+    "minimum_percentage_effect": -1.2540779592682183,
+    "maximum_percentage_effect": 8.45809134980433
+  },
+  "outputs": {
+    "coefficients": "outputs/tables/robustness/robustness_coefficients.csv",
+    "summary": "outputs/tables/robustness/robustness_summary.csv",
+    "main_effects": "outputs/tables/robustness/robustness_main_effects.csv",
+    "plot": "outputs/figures/models/robustness_binary_effects.png"
+  },
+  "interpretation_rule": "Robustness estimates remain conditional associations. Specification stability does not create causal identification."
+}

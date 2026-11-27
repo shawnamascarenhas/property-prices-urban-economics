@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "project_version": "0.1.0",
+  "generated_utc": "2026-11-27T13:05:47+00:00",
+  "artifacts": [
+    {
+      "path": "output/pdf/property_prices_urban_economics_report.pdf",
+      "bytes": 1042609,
+      "sha256": "517888e0daa5abf6f55a4bb555403fb467ff752a8f1f57ce03dcd6878114c9d2"
+    },
+    {
+      "path": "outputs/tables/descriptive/sample_overview.csv",
+      "bytes": 235,
+      "sha256": "20ca8a87cd3e24f5a4251e38b53c72dbf84a8d158729beb2f7fb87469d2a2a6f"
+    },
+    {
+      "path": "outputs/tables/models/within_800m_effects.csv",
+      "bytes": 1053,
+      "sha256": "bc6d6dc5298db683d6d609d2851c1e97fc07081a2fb38f2c9a1dd706ffd70983"
+    },
+    {
+      "path": "outputs/tables/robustness/robustness_main_effects.csv",
+      "bytes": 5662,
+      "sha256": "3d6afe79bbc73df92abe8adc45b540138bf6f9a63f0e11d17d1894308d6636c1"
+    },
+    {
+      "path": "outputs/tables/diagnostics/diagnostic_tests.csv",
+      "bytes": 434,
+      "sha256": "5ba81e3c3f7ab88ef2c04a7560abe3c7257060a4bcd697e722ef54a5f1045ad4"
+    },
+    {
+      "path": "outputs/models/model_estimation_audit.json",
+      "bytes": 3288,
+      "sha256": "f0fe727100bd0a02b6a320d2a51c99bf51274a32353f549f715fdbf53a13cd83"
+    },
+    {
+      "path": "outputs/models/robustness_audit.json",
+      "bytes": 805,
+      "sha256": "1fd8e218e58139404a4cffd8c3e6218abb184018c4af3b95512ddf805e86dcf3"
+    },
+    {
+      "path": "outputs/models/diagnostics_audit.json",
+      "bytes": 1082,
+      "sha256": "2183cafc411641138e022da9ee5abaca257d994d41e771caa4222d0137da1b19"
+    },
+    {
+      "path": "outputs/figures/models/within_800m_model_sequence.png",
+      "bytes": 52459,
+      "sha256": "31951f3383ed3a1eea40da3b2024bbfaf3cc315ef0c831327b40cc5a66d8bd52"
+    },
+    {
+      "path": "outputs/figures/models/robustness_binary_effects.png",
+      "bytes": 64279,
+      "sha256": "d7b7492a7c57181370185a39076ce0198f1c761a5e7c4b8b5c65ca0a3eb5acf6"
+    },
+    {
+      "path": "outputs/figures/diagnostics/residual_distribution.png",
+      "bytes": 80096,
+      "sha256": "1c27ae8367ae5d8ba7ffc9d018c44c140bd7191530ce9d38d0c2d2e2eee883cd"
+    },
+    {
+      "path": "outputs/figures/diagnostics/lsoa_residual_map.png",
+      "bytes": 711308,
+      "sha256": "4a2816245a7738e5f634eeac96c55681d5d6a047ea82e59040f864bcdb564a13"
+    }
+  ]
+}

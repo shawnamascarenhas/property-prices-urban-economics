@@ -1,0 +1,3 @@
+# Install the project and its development tools from local metadata.
+-e .[dev]
+streamlit>=1.39,<2

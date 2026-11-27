@@ -1,0 +1,4 @@
+diagnostic,statistic,p_value,interpretation
+Breusch-Pagan-style LM,1589.6474703326974,0.0,Squared residuals on fitted value and fitted value squared
+RESET-style functional form,223.34471955886238,1.1243390394354324e-97,Within fitted value squared and cubed; conventional F reference
+Transaction residual Moran's I,0.07664756985606644,0.002,"Reproducible 50,000-transaction sample; 8-nearest-neighbour, 499-permutation two-sided test"
