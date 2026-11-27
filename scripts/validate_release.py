@@ -121,6 +121,13 @@ def main() -> None:
     args = parse_args()
     if args.write_manifest:
         manifest = build_manifest()
+        if MANIFEST.is_file():
+            prior = json.loads(MANIFEST.read_text(encoding="utf-8"))
+            if (
+                prior.get("project_version") == manifest["project_version"]
+                and prior.get("artifacts") == manifest["artifacts"]
+            ):
+                manifest["generated_utc"] = prior["generated_utc"]
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     elif MANIFEST.is_file():
